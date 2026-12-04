@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CasUS-R: LLMs Know the Right Answer, Not the Learners</title>
+  <meta name="description" content="CasUS-R: a behavioral benchmark for learner modeling built from medical students' interaction traces on the CASUS platform (AAAI 2027).">
+  <meta property="og:title" content="LLMs Know the Right Answer, Not the Learners: A Behavioral Benchmark for Learner Modeling">
+  <meta property="og:description" content="CasUS-R benchmark (AAAI 2027): can LLMs predict what an individual medical student will diagnose, including their errors?">
+  <meta property="og:image" content="static/images/teaser.png">
+
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bulma/0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop has-text-centered">
+      <h1 class="title is-2 publication-title">LLMs Know the Right Answer, Not the Learners:<br>A Behavioral Benchmark for Learner Modeling</h1>
+
+      <div class="is-size-5 publication-authors">
+        <span class="author-block">Yifan Ding<sup>1,2</sup>,</span>
+        <span class="author-block">Sezen Perçin<sup>1,2</sup>,</span>
+        <span class="author-block">Constanze Richters<sup>3</sup>,</span>
+        <span class="author-block">Stefan Küchemann<sup>4</sup>,</span>
+        <span class="author-block">Jochen Kuhn<sup>4</sup>,</span>
+        <span class="author-block">Frank Fischer<sup>5</sup>,</span>
+        <span class="author-block">Martin R. Fischer<sup>3</sup>,</span>
+        <span class="author-block">Matthias Stadler<sup>3</sup>,</span>
+        <span class="author-block">Ralf Schmidmaier<sup>6</sup>,</span>
+        <span class="author-block">Enkelejda Kasneci<sup>1,2,*</sup></span>
+      </div>
+
+      <div class="is-size-6 publication-affiliations">
+        <span class="affil-block"><sup>1</sup>Chair for Human-Centered Technologies for Learning, Technical University of Munich</span>
+        <span class="affil-block"><sup>2</sup>Munich Center for Machine Learning (MCML)</span>
+        <span class="affil-block"><sup>3</sup>Institute of Medical Education, LMU Munich</span>
+        <span class="affil-block"><sup>4</sup>Faculty of Physics, LMU Munich</span>
+        <span class="affil-block"><sup>5</sup>Department of Psychology, LMU Munich</span>
+        <span class="affil-block"><sup>6</sup>Department of Medicine IV, LMU Munich</span>
+        <span class="affil-block corresponding"><sup>*</sup>Corresponding author</span>
+      </div>
+
+      <div class="publication-links">
+        <span class="link-block">
+          <a class="button is-rounded is-dark is-disabled" title="Coming soon">
+            <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span>
+          </a>
+        </span>
+        <span class="link-block">
+          <a class="button is-rounded is-dark is-disabled" title="Coming soon">
+            <span class="icon"><i class="ai ai-arxiv"></i></span><span>arXiv</span>
+          </a>
+        </span>
+        <span class="link-block">
+          <a class="button is-rounded is-dark" href="https://github.com/ivanpp/casus-r">
+            <span class="icon"><i class="fab fa-github"></i></span><span>Code</span>
+          </a>
+        </span>
+        <span class="link-block">
+          <a class="button is-rounded is-dark is-disabled" title="Coming soon">
+            <span class="icon"><i class="fas fa-database"></i></span><span>Data</span>
+          </a>
+        </span>
+      </div>
+      <p class="coming-soon">Paper, arXiv version and data access links will be added here.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section teaser">
+  <div class="container is-max-desktop">
+    <figure>
+      <img src="static/images/teaser.png" alt="Overview of CasUS-R: students' navigation and reasoning traces on the CASUS platform, and the three prediction tasks">
+      <figcaption>
+        Overview of CasUS-R. Students work through virtual patient cases, producing a Navigation Trace, a Reasoning Trace,
+        and the Complete Log they jointly form. Three tasks ask a model to predict what the individual student did:
+        Diagnostic Error Detection, Diagnosis Prediction, and Justification Identification.
+        Magnet symbols mark options that pull on a medically biased model.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Abstract</h2>
+    <div class="content has-text-justified">
+      <p>
+        Large Language Models (LLMs) are optimized to produce correct, expert-aligned outputs, making them powerful
+        assistants for task solving, but it is unclear whether they can predict what a learner will do. When humans
+        reason, they make errors shaped by prior knowledge, cognitive bias, and attention, and predicting these errors
+        differs from producing correct answers. We introduce CasUS-R, a benchmark constructed from interaction logs
+        collected on the CASUS medical education platform for evaluating whether LLMs can predict the observable outcomes
+        of individual learners' diagnostic reasoning. CasUS-R provides behavioral interaction logs of students solving
+        clinical diagnostic cases, paired with their final diagnoses and written justifications, recorded at two levels
+        of behavioral granularity: a Navigation Trace capturing page-view sequences and dwell times, and a Reasoning
+        Trace capturing explicit evidence selections. We formulate three prediction tasks of increasing difficulty:
+        detecting whether a student will err, identifying which specific error they will make, and identifying the
+        justification behind it. Because a benchmark of this form can be gamed through case-level answer statistics that
+        never consult the individual trace, we validate before we measure, quantifying how far predictions move when the
+        true trace is replaced with another student's. Benchmarking nine open-weight models reveals systematic
+        correctness bias: accuracy on students who answered correctly and accuracy on students who erred are strongly
+        anti-correlated across models (<i>r</i> = &minus;0.78), models over-predict medically correct diagnoses, and
+        conditional on missing a student's diagnosis, models select a medically superior alternative in 52% to 87% of
+        cases against 40% under chance. Medically adapted models show lower bias than their base models, a difference
+        that lower accuracy alone can reproduce.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Data Access</h2>
+    <div class="content has-text-justified">
+      <p>
+        CasUS-R contains behavioral data and free-text justifications from medical students. It will be released under
+        controlled access with a data-use agreement (research use only, no re-identification, no redistribution).
+        Before release, students receive new random identifiers, absolute timestamps are removed, and identifying
+        details in free text are redacted. Instructions for requesting access will appear on this page.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">BibTeX</h2>
+    <p class="has-text-centered coming-soon">Coming soon.</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container is-max-desktop">
+    <div class="content has-text-centered">
+      <p>
+        This work was funded by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation),
+        Project-ID 542251251, TRR 419 SHARP.
+      </p>
+      <p class="template-credit">
+        Page layout adapted from the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a>
+        and <a href="https://nerfies.github.io">Nerfies</a>, licensed under
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+      </p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

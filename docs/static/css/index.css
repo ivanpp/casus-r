@@ -1,0 +1,102 @@
+body {
+  font-family: 'Noto Sans', sans-serif;
+  color: #363636;
+  background: #ffffff;
+}
+
+.publication-title,
+.title {
+  font-family: 'Google Sans', sans-serif;
+}
+
+.hero-body {
+  padding: 3rem 1rem 1.5rem;
+}
+
+
+.publication-title {
+  line-height: 1.25;
+}
+
+.publication-authors {
+  font-family: 'Google Sans', sans-serif;
+  margin-top: 1rem;
+}
+
+.author-block {
+  display: inline-block;
+  margin: 0 0.15rem;
+}
+
+.publication-affiliations {
+  margin-top: 0.75rem;
+  color: #555;
+}
+
+.affil-block {
+  display: inline-block;
+  margin: 0 0.6rem;
+}
+
+.affil-block.corresponding {
+  color: #777;
+}
+
+.publication-links {
+  margin-top: 1.5rem;
+}
+
+.link-block {
+  display: inline-block;
+  margin: 0.25rem;
+}
+
+.button.is-disabled {
+  opacity: 0.45;
+  cursor: default;
+  pointer-events: none;
+}
+
+.coming-soon {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: #888;
+}
+
+.section {
+  padding: 1.5rem 1rem;
+}
+
+.teaser img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.teaser figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+  color: #555;
+  text-align: justify;
+}
+
+
+
+
+.footer {
+  padding: 2rem 1rem;
+  font-size: 0.85rem;
+}
+
+.template-credit {
+  color: #888;
+}
+
+@media screen and (max-width: 768px) {
+  .publication-title {
+    font-size: 1.6rem !important;
+  }
+  .affil-block {
+    display: block;
+  }
+}
