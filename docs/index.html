@@ -9,7 +9,7 @@
   <meta property="og:description" content="CasUS-R benchmark (AAAI 2027): can LLMs predict what an individual medical student will diagnose, including their errors?">
   <meta property="og:image" content="static/images/teaser.png">
 
-  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bulma/0.9.4/css/bulma.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
@@ -23,7 +23,7 @@
       <h1 class="title is-2 publication-title">LLMs Know the Right Answer, Not the Learners:<br>A Behavioral Benchmark for Learner Modeling</h1>
 
       <div class="is-size-5 publication-authors">
-        <span class="author-block">Yifan Ding<sup>1,2</sup>,</span>
+        <span class="author-block"><a href="https://www.linkedin.com/in/yifan-ding-ivanpp/">Yifan Ding</a><sup>1,2</sup>,</span>
         <span class="author-block">Sezen Perçin<sup>1,2</sup>,</span>
         <span class="author-block">Constanze Richters<sup>3</sup>,</span>
         <span class="author-block">Stefan Küchemann<sup>4</sup>,</span>
@@ -67,7 +67,7 @@
           </a>
         </span>
       </div>
-      <p class="coming-soon">Paper, arXiv version and data access links will be added here.</p>
+      <p class="coming-soon">Paper, arXiv and data: coming soon.</p>
     </div>
   </div>
 </section>
@@ -77,12 +77,47 @@
     <figure>
       <img src="static/images/teaser.png" alt="Overview of CasUS-R: students' navigation and reasoning traces on the CASUS platform, and the three prediction tasks">
       <figcaption>
-        Overview of CasUS-R. Students work through virtual patient cases, producing a Navigation Trace, a Reasoning Trace,
+        <strong>Overview of CasUS-R.</strong> Students work through virtual patient cases, producing a Navigation Trace, a Reasoning Trace,
         and the Complete Log they jointly form. Three tasks ask a model to predict what the individual student did:
         Diagnostic Error Detection, Diagnosis Prediction, and Justification Identification.
         Magnet symbols mark options that pull on a medically biased model.
       </figcaption>
     </figure>
+  </div>
+</section>
+
+<section class="section" id="findings">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Key Findings</h2>
+    <div class="columns">
+      <div class="column">
+        <div class="finding">
+          <p class="finding-title"><i class="fas fa-scale-balanced finding-icon"></i> Better at the task, worse at predicting the learner</p>
+          <p class="finding-number"><i>r</i> = &minus;0.78</p>
+          <p class="finding-label">accuracy on correct vs. erring students</p>
+          <p>Models that predict correct students well fail on students who erred. The largest models fall below
+            random on erring students.</p>
+        </div>
+      </div>
+      <div class="column">
+        <div class="finding">
+          <p class="finding-title"><i class="fas fa-magnet finding-icon"></i> Correctness bias: models assume the student got it right</p>
+          <p class="finding-number">52&ndash;87%</p>
+          <p class="finding-label">vs. 40% by chance</p>
+          <p>When a model misses a student's diagnosis, it usually picks a medically better answer than the one the
+            student gave.</p>
+        </div>
+      </div>
+      <div class="column">
+        <div class="finding">
+          <p class="finding-title"><i class="fas fa-shoe-prints finding-icon"></i> Learner logs carry individual signal</p>
+          <p class="finding-number">+4.0 pts</p>
+          <p class="finding-label">with the student's own trace</p>
+          <p>Swapping in another student's trace lowers accuracy, so the logs tell models something about the
+            individual learner beyond what is typical for the case. Current models use only a little of it.</p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -140,7 +175,7 @@
     <div class="content has-text-centered">
       <p>
         This work was funded by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation),
-        Project-ID 542251251, TRR 419 SHARP.
+        Project-ID 542251251, <a href="https://gepris.dfg.de/project/542251251">TRR 419 SHARP</a>.
       </p>
       <p class="template-credit">
         Page layout adapted from the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a>
@@ -151,5 +186,6 @@
   </div>
 </footer>
 
+<script src="static/js/lightbox.js"></script>
 </body>
 </html>
